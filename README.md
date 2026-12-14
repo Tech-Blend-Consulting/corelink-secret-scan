@@ -79,7 +79,7 @@ then remove it.
 ## More free checks
 
 - [CoreLink MCP scan](https://github.com/marketplace/actions/corelink-mcp-scan): keys hardcoded in AI agent MCP configs.
-- [CoreLink workflow scan](https://github.com/Tech-Blend-Consulting/corelink-workflow-scan): risky GitHub Actions workflows, such as write-all tokens, `pull_request_target` checkouts, script injection and unpinned actions.
+- [CoreLink workflow scan](https://github.com/marketplace/actions/corelink-workflow-scan): risky GitHub Actions workflows, such as write-all tokens, `pull_request_target` checkouts, script injection and unpinned actions.
 
 ## Every repository, continuously
 
