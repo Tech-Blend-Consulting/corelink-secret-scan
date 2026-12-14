@@ -1,5 +1,10 @@
 # CoreLink secret scan
 
+[![Marketplace](https://img.shields.io/badge/Marketplace-CoreLink%20secret%20scan-blue?logo=github)](https://github.com/marketplace/actions/corelink-secret-scan)
+[![Release](https://img.shields.io/github/v/release/Tech-Blend-Consulting/corelink-secret-scan)](https://github.com/Tech-Blend-Consulting/corelink-secret-scan/releases)
+[![Stars](https://img.shields.io/github/stars/Tech-Blend-Consulting/corelink-secret-scan?style=social)](https://github.com/Tech-Blend-Consulting/corelink-secret-scan/stargazers)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 Stops leaked API keys, tokens and private keys from reaching your main branch.
 On a pull request it checks only the lines the pull request adds, so it is fast
 and never blames you for old code. It covers cloud, payment and Git provider
@@ -89,6 +94,14 @@ scans every repository in your organization on a schedule, checks which keys
 are still live, and tracks each one until it is rotated, alongside the rest of
 your service accounts and AI agent credentials.
 [Start a free trial](https://usecorelink.com/create-account?trial=1&utm_source=github&utm_medium=secret-scan-readme).
+
+## Useful?
+
+If this caught something for you, star the repository so other teams can find it, and [open an issue](https://github.com/Tech-Blend-Consulting/corelink-secret-scan/issues) with anything it missed or flagged wrongly. Using it in a public repository? Add the badge to your README:
+
+```markdown
+[![Scanned by CoreLink secret scan](https://img.shields.io/badge/scanned%20by-CoreLink%20secret%20scan-blue)](https://github.com/marketplace/actions/corelink-secret-scan)
+```
 
 ## License
 
