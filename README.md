@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: Tech-Blend-Consulting/corelink-secret-scan@v1
+      - uses: Tech-Blend-Consulting/corelink-secret-scan@v1.0.0
 ```
 
 Each finding is annotated on the line in the pull request, and the run summary
@@ -44,7 +44,7 @@ on:
   schedule: [{cron: '0 6 * * 1'}]
   workflow_dispatch:
 # ... same job, with:
-      - uses: Tech-Blend-Consulting/corelink-secret-scan@v1
+      - uses: Tech-Blend-Consulting/corelink-secret-scan@v1.0.0
         with:
           scope: all
 ```
