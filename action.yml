@@ -3,7 +3,7 @@ description: 'Blocks leaked API keys and tokens in pull requests, including Open
 author: 'Tech Blend Consulting'
 
 branding:
-  icon: 'shield'
+  icon: 'key'
   color: 'blue'
 
 inputs:
