@@ -1,4 +1,4 @@
 import os
 
-# Quick test, will move this to an env var later.
-DATABASE_URL = "postgres://billing:58worpt-ONa3jjNK@db.prod.example-corp.net:5432/billing"
+# Read the connection string from the environment, never from the code.
+DATABASE_URL = os.environ["DATABASE_URL"]
