@@ -1,0 +1,3 @@
+# The pattern list and tests describe secrets; they are not secrets.
+patterns.json
+tests/*

@@ -1,0 +1,90 @@
+# CoreLink secret scan
+
+Stops leaked API keys, tokens and private keys from reaching your main branch.
+On a pull request it checks only the lines the pull request adds, so it is fast
+and never blames you for old code. It covers cloud, payment and Git provider
+keys, and the AI provider keys that agents and side projects leak most often:
+OpenAI, Anthropic, Groq, OpenRouter, xAI and Hugging Face.
+
+Free, open source, no account, no network calls. Findings never print the full
+value: each one shows the first four characters and the length.
+
+## Use it in GitHub Actions
+
+```yaml
+# .github/workflows/secret-scan.yml
+name: secret scan
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Tech-Blend-Consulting/corelink-secret-scan@v1
+```
+
+Each finding is annotated on the line in the pull request, and the run summary
+lists them all.
+
+| Input | Default | What it does |
+| --- | --- | --- |
+| `scope` | `auto` | `auto` scans the lines a pull request adds, or the whole repository on other events. `diff` or `all` to force one. |
+| `fail-on` | `high` | Lowest severity that fails the check: `critical`, `high`, `medium` or `none`. |
+| `exclude` | | Newline-separated globs to skip. |
+| `sarif-file` | | Also write SARIF, to upload with `github/codeql-action/upload-sarif`. |
+
+Outputs: `findings` (all findings) and `failing` (findings at or above `fail-on`).
+
+To scan the whole repository every week:
+
+```yaml
+on:
+  schedule: [{cron: '0 6 * * 1'}]
+  workflow_dispatch:
+# ... same job, with:
+      - uses: Tech-Blend-Consulting/corelink-secret-scan@v1
+        with:
+          scope: all
+```
+
+## Use it as a pre-commit hook
+
+```yaml
+# .pre-commit-config.yaml
+repos:
+  - repo: https://github.com/Tech-Blend-Consulting/corelink-secret-scan
+    rev: v1.0.0
+    hooks:
+      - id: corelink-secret-scan
+```
+
+Or run it by hand from any git repository: `python3 scan.py --all`.
+
+## Not a secret?
+
+- Add `corelink-scan:allow` to the line, or
+- list the path or glob in `.corelink-scan-ignore` at the repository root.
+
+Values that are plainly placeholders (`EXAMPLE`, `your_key`, `${VAR}`) and
+credentials in URLs that point at `localhost` are skipped.
+
+## Found a real key?
+
+Deleting the line is not enough: the key is still in git history and anyone
+who cloned the repository has it. Revoke or rotate it with the provider first,
+then remove it.
+
+## Every repository, continuously
+
+This action sees one repository, one change at a time.
+[CoreLink Identity](https://usecorelink.com/?utm_source=github&utm_medium=secret-scan-readme)
+scans every repository in your organization on a schedule, checks which keys
+are still live, and tracks each one until it is rotated, alongside the rest of
+your service accounts and AI agent credentials.
+[Start a free trial](https://usecorelink.com/create-account?trial=1&utm_source=github&utm_medium=secret-scan-readme).
+
+## License
+
+MIT.

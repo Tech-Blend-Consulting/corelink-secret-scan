@@ -1,0 +1,7 @@
+- id: corelink-secret-scan
+  name: CoreLink secret scan
+  description: Block commits that add API keys, tokens or private keys.
+  entry: scan.py --staged
+  language: script
+  pass_filenames: false
+  stages: [pre-commit]

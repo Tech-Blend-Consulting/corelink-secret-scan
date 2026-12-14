@@ -1,0 +1,71 @@
+name: 'CoreLink secret scan'
+description: 'Block leaked API keys, tokens and private keys in pull requests, including AI provider keys (OpenAI, Anthropic, Groq, OpenRouter, xAI).'
+author: 'Tech Blend Consulting'
+
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  scope:
+    description: 'What to scan: "auto" (the lines a pull request adds, otherwise the whole repository), "diff" or "all".'
+    required: false
+    default: 'auto'
+  fail-on:
+    description: 'Lowest severity that fails the check: critical, high, medium or none.'
+    required: false
+    default: 'high'
+  exclude:
+    description: 'Newline-separated globs to skip, in addition to .corelink-scan-ignore.'
+    required: false
+    default: ''
+  sarif-file:
+    description: 'If set, also write findings as SARIF to this path (for upload to code scanning).'
+    required: false
+    default: ''
+
+outputs:
+  findings:
+    description: 'Number of possible secrets found.'
+    value: ${{ steps.scan.outputs.findings }}
+  failing:
+    description: 'Number of findings at or above fail-on.'
+    value: ${{ steps.scan.outputs.failing }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Scan for leaked secrets
+      id: scan
+      shell: bash
+      env:
+        CL_SCOPE: ${{ inputs.scope }}
+        CL_FAIL_ON: ${{ inputs.fail-on }}
+        CL_EXCLUDE: ${{ inputs.exclude }}
+        CL_SARIF: ${{ inputs.sarif-file }}
+        CL_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      run: |
+        set -euo pipefail
+        args=(--github --fail-on "$CL_FAIL_ON")
+        if [ -n "$CL_SARIF" ]; then args+=(--sarif "$CL_SARIF"); fi
+        while IFS= read -r glob; do
+          if [ -n "$glob" ]; then args+=(--exclude "$glob"); fi
+        done <<< "$CL_EXCLUDE"
+
+        scope="$CL_SCOPE"
+        if [ "$scope" = "auto" ]; then
+          if [ -n "$CL_BASE_SHA" ]; then scope=diff; else scope=all; fi
+        fi
+        if [ "$scope" = "diff" ]; then
+          if [ -z "$CL_BASE_SHA" ]; then
+            echo "::error::scope 'diff' needs a pull_request event."
+            exit 2
+          fi
+          # actions/checkout fetches one commit by default; fetch the base too.
+          git fetch --no-tags --depth=200 origin "$CL_BASE_SHA" >/dev/null 2>&1 || true
+          args+=(--diff "$CL_BASE_SHA")
+        else
+          args+=(--all)
+        fi
+
+        python3 "$GITHUB_ACTION_PATH/scan.py" "${args[@]}"
