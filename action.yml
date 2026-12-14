@@ -1,5 +1,5 @@
 name: 'CoreLink secret scan'
-description: 'Block leaked API keys, tokens and private keys in pull requests, including AI provider keys (OpenAI, Anthropic, Groq, OpenRouter, xAI).'
+description: 'Blocks leaked API keys and tokens in pull requests, including OpenAI, Anthropic, Groq, OpenRouter and xAI keys.'
 author: 'Tech Blend Consulting'
 
 branding:
